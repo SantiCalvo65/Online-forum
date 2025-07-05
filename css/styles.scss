@@ -1,0 +1,155 @@
+/*VARIABLES*/
+
+$negro: #2B2D38;
+$blanco: #FFFFFF;
+$gris: #ABABAB;
+$rosa: #DB2A6B;
+$primary-font: "Merriweather", serif;
+$secondary-font: "Rethink Sans", sans-serif;
+
+/*MIXINS*/
+
+@mixin button{
+    background-color: $rosa;
+    padding: 10px 60px;
+    font-size: 18px;
+    font-family: $secondary-font;
+    color: $blanco;
+    border-radius: 10px 10px 10px 0px;
+    text-decoration: none;
+}
+
+body {
+    padding: 0;
+    margin: 0;
+    background-color: $negro;
+    background-image: url(../img/content.png);
+    background-repeat: no-repeat;
+    background-position: bottom right -160px;
+    background-size: 900px 840px;
+
+    .page {
+        padding-left: 16px;
+        padding-right: 16px;
+        margin-left: 20px;
+        margin-right: 20px;
+        font-family: $secondary-font;
+       
+
+        header {
+            margin-top: 40px;
+            margin-bottom: 140px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-left: 20px;
+            padding-right: 20px;
+
+          nav{
+            ul{
+                list-style: none;
+                padding: 0;
+                margin: 0;
+                display: flex;
+                justify-content: space-between;
+                align-content: center;
+                gap: 45px;
+
+                a{
+                    text-decoration: none;
+                    color: $gris;
+                    font-size: 18px;
+                    font-weight: 300;
+                }
+
+                a:hover {
+                    color: $blanco;
+                    text-decoration: underline;
+                    text-decoration-color: $rosa;
+                    text-underline-offset: 10px; 
+                }
+            }
+          }
+        }
+
+        .hero {
+
+            max-width: 50%;
+            padding-left: 20px;
+            padding-right: 20px;
+            margin-bottom: 140px;
+
+            h1 {
+                font-family: $primary-font;
+                color: $blanco;
+                font-size: 78px;
+                font-weight: bold;
+                margin: 0;
+                padding: 0;
+            }
+
+            p {
+                font-size: 28px;
+                color: $gris;
+                font-weight: 200;
+            }
+
+
+            .buttons {
+                display: flex;
+                align-items: center;
+                gap: 30px;
+
+                .button {
+                @include button()
+            }
+
+            span{
+                display: flex;
+                align-items: center;
+                a{
+                    text-decoration: underline;
+                    color: $blanco;
+                    font-size: 18px;
+                }
+            }
+            }
+            
+        }
+
+        .categories{
+            padding-left: 20px;
+            padding-right: 20px;
+            padding-bottom: 100px;
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            
+            div{
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                flex-wrap: wrap;
+                max-width: 70%;
+
+                img {
+                    background-color: rgba(255, 255, 255, 0.3);
+                    border-radius: 10px;
+                    padding: 10px;
+                    width: 40px;
+                    height: 40px;
+                    
+                }
+
+                h3 {
+                    color: $blanco;
+                    font-size: 18px;
+                    font-weight: 300;
+                    margin: 0;
+                    max-width: 50%;
+                }
+            }
+        }
+
+    }
+}
